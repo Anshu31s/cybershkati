@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, House, ShieldAlert } from 'lucide-react';
-import { WINTER_INTERNSHIP_PATH } from '../routes';
 
 export default function NotFound() {
   return (
@@ -23,7 +22,7 @@ export default function NotFound() {
           <Link href="/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">
             <House className="h-4 w-4" /> Go to homepage
           </Link>
-          <Link href={WINTER_INTERNSHIP_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-white/[0.03] px-5 py-3 text-sm font-bold text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-400/[0.06] hover:text-white">
+          <Link href="/internships/winter-2026" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-white/[0.03] px-5 py-3 text-sm font-bold text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-400/[0.06] hover:text-white">
             Explore Winter Internship <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

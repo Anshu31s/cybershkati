@@ -1,5 +1,8 @@
-import '../index.css';
+import './globals.css';
 import SiteHeader from '../components/SiteHeader';
+import Providers from './providers';
+import SiteFooter from '../components/SiteFooter';
+import WhatsAppButton from '../components/WhatsAppButton';
 
 export const metadata = {
   title: 'Cyber Shakti Foundation | Cybersecurity Internship Programs',
@@ -27,8 +30,14 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className="bg-[#050811] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
-        <SiteHeader />
-        {children}
+        <Providers>
+          <div className="relative flex min-h-screen flex-col bg-[#040711] text-slate-100">
+            <SiteHeader />
+            <div className="flex flex-1 flex-col">{children}</div>
+            <SiteFooter />
+          </div>
+          <WhatsAppButton />
+        </Providers>
       </body>
     </html>
   );

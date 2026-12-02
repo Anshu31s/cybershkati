@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, CalendarDays, Clock3, MonitorPlay, X } from "lucide-react";
-import { WINTER_INTERNSHIP_PATH } from "../routes";
 import { useRegistration } from "../context/RegistrationContext";
 
 export default function WinterPromoModal({ onNavigate }) {
@@ -93,7 +92,7 @@ export default function WinterPromoModal({ onNavigate }) {
             type="button"
             onClick={() => {
               close();
-              onNavigate(WINTER_INTERNSHIP_PATH);
+              onNavigate('/internships/winter-2026');
             }}
             className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 text-base font-extrabold text-slate-950 shadow-lg shadow-sky-950/40 transition hover:brightness-110 active:scale-[.99]"
           >

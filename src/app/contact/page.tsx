@@ -1,4 +1,4 @@
-import App from '../../App';
+import ContactPage from "../../components/ContactPage";
 
 export const metadata = {
   title: 'Contact Us | Cyber Shakti Foundation',
@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function ContactUsPage() {
-  return <App page="contact" />;
+  return <ContactPage />;
 }

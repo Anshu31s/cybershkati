@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import {
   ShieldCheck,
@@ -34,7 +36,6 @@ import { createRazorpayOrder, verifyRazorpayPayment } from "../lib/api";
 import { useRegistration } from "../context/RegistrationContext";
 import ScrollReveal from "../components/ScrollReveal";
 import { useRegistrationFormStore } from "../store/registration-form";
-import { WINTER_INTERNSHIP_PATH } from "../routes";
 
 declare global {
   interface Window {
@@ -339,7 +340,7 @@ export default function RegistrationPage({ onNavigate }: { onNavigate: (path: st
                   </button>
                   <button
                     type="button"
-                    onClick={() => onNavigate(WINTER_INTERNSHIP_PATH)}
+                    onClick={() => onNavigate('/internships/winter-2026')}
                     className="rounded-full border border-white/30 px-6 py-2.5 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/10 active:scale-95"
                   >
                     View Program Details

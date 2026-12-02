@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import {
   Activity, ArrowRight, ArrowUpRight, Award, BadgeCheck, BrainCircuit,
@@ -5,7 +7,7 @@ import {
   GraduationCap, Monitor, Network, ShieldCheck, Target, TerminalSquare,
   UsersRound, Wifi,
 } from 'lucide-react';
-import { WINTER_INTERNSHIP_PATH, SPEAKERS_PATH } from '../routes';
+
 import ScrollReveal from '../components/ScrollReveal';
 import MatrixRain from '../components/MatrixRain';
 import WinterPromoModal from '../components/WinterPromoModal';
@@ -85,14 +87,14 @@ export default function ProgramsHomePage({ onNavigate, onOpenRegister }) {
               <div className="mt-8 grid max-w-xl grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => onNavigate(WINTER_INTERNSHIP_PATH)}
+                  onClick={() => onNavigate('/internships/winter-2026')}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-4 py-3.5 text-center text-sm font-bold text-sky-300 transition hover:border-sky-400/60 hover:bg-sky-500/20 active:scale-95"
                 >
                   Explore Internship
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate(WINTER_INTERNSHIP_PATH, 'agenda')}
+                  onClick={() => onNavigate('/agenda')}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3.5 text-center text-sm font-bold text-white transition hover:bg-blue-500 active:scale-95"
                 >
                   Agenda
@@ -106,7 +108,7 @@ export default function ProgramsHomePage({ onNavigate, onOpenRegister }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate(SPEAKERS_PATH)}
+                  onClick={() => onNavigate('/speakers')}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-600 bg-white/[0.02] px-4 py-3.5 text-center text-sm font-bold text-slate-100 transition hover:border-sky-400/60 hover:bg-sky-400/5 active:scale-95"
                 >
                   Speakers
@@ -249,7 +251,7 @@ export default function ProgramsHomePage({ onNavigate, onOpenRegister }) {
         <section className="bg-[#06162a] py-16 sm:py-20">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 rounded-2xl border border-sky-500/20 bg-gradient-to-br from-[#0b2542] to-[#07172b] px-6 py-8 text-center sm:px-10 md:flex-row md:text-left">
             <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-400">Current cohort · Winter 2026</p><h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Start building your cyber career.</h2><p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">Explore the program, review all seven learning tracks, and register online.</p></div>
-            <div className="flex shrink-0 flex-wrap justify-center gap-3"><button type="button" onClick={onOpenRegister} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-500">Register now <ArrowRight className="h-4 w-4"/></button><button type="button" onClick={() => onNavigate(WINTER_INTERNSHIP_PATH)} className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-sky-400/50">Program details <ArrowUpRight className="h-4 w-4"/></button></div>
+            <div className="flex shrink-0 flex-wrap justify-center gap-3"><button type="button" onClick={onOpenRegister} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-500">Register now <ArrowRight className="h-4 w-4"/></button><button type="button" onClick={() => onNavigate('/internships/winter-2026')} className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-sky-400/50">Program details <ArrowUpRight className="h-4 w-4"/></button></div>
           </div>
           <div className="mx-auto mt-8 flex max-w-6xl flex-wrap justify-center gap-5 text-xs text-slate-500"><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400"/>28-day live cohort</span><span className="inline-flex items-center gap-2"><Monitor className="h-4 w-4 text-sky-400"/>Online learning</span><span className="inline-flex items-center gap-2"><Award className="h-4 w-4 text-sky-400"/>QR-verifiable certificate</span><span className="inline-flex items-center gap-2"><UsersRound className="h-4 w-4 text-sky-400"/>Mentor-led sessions</span><span className="inline-flex items-center gap-2"><Network className="h-4 w-4 text-sky-400"/>Practical labs</span></div>
         </section>

@@ -1,4 +1,4 @@
-import App from '../../App';
+import AboutClient from "./AboutClient";
 
 export const metadata = {
   title: 'About Us | Cyber Shakti Foundation',
@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function AboutUsPage() {
-  return <App page="about" />;
+  return <AboutClient />;
 }

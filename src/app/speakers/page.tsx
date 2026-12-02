@@ -1,4 +1,4 @@
-import App from '../../App';
+import SpeakersClient from "./SpeakersClient";
 
 export const metadata = {
   title: 'Mentors & Speakers | Cyber Shakti Foundation',
@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function SpeakersPageRoute() {
-  return <App page="speakers" />;
+  return <SpeakersClient />;
 }
