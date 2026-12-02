@@ -96,4 +96,4 @@ npm run build
 npm run start
 ```
 
-The Next.js App Router serves `/`, `/internships/winter-2026`, `/internships/summer-45-day`, `/register`, `/apply`, and `/csfadmin`. API endpoints live under `app/api`.
+The Next.js App Router serves `/`, `/internships/winter-2026`, `/internships/summer-45-day`, `/register`, `/apply`, and `/csfadmin`. API endpoints live under `src/app/api`.
