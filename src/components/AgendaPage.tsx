@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -23,6 +23,7 @@ import {
 import ScrollReveal from './ScrollReveal';
 import { PROGRAM_DATA } from '../data/programData';
 import { AGENDA_SESSIONS, formatSessionDate, getDayType } from '../data/agendaSessions';
+import { SPEAKERS } from '../data/speakers';
 
 const agendaWeeks = [
   {
@@ -113,6 +114,7 @@ const atGlance = [
 ];
 
 export default function AgendaPage({ onOpenRegister, onNavigate }) {
+  const [activeTab, setActiveTab] = useState<'current' | 'old'>('current');
   return (
     <main className="flex-1 overflow-hidden bg-[#05070d] text-slate-100">
       {/* Hero */}
@@ -182,10 +184,20 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                 <Calendar className="h-3.5 w-3.5" /> Live speaker agenda
               </div>
               <h2 id="speaker-agenda-heading" className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Learn from <span className="text-sky-400">{AGENDA_SESSIONS.length} Expert</span> Sessions
+                {activeTab === 'current' ? (
+                  <>
+                    Learn from <span className="text-sky-400">{AGENDA_SESSIONS.length} Expert</span> Sessions
+                  </>
+                ) : (
+                  <>
+                    <span className="text-sky-400">{SPEAKERS.length} Previous</span> Speakers
+                  </>
+                )}
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-                Every live session is delivered by a practitioner — from Kargil veterans to DSPs, OSINT investigators and DPDP specialists. All sessions are <span className="font-semibold text-slate-200">ONLINE</span> and include recordings.
+                {activeTab === 'current'
+                  ? 'Winter 2026 live sessions from the XLS roster — Kargil veterans to DSPs, OSINT & DPDP specialists. All ONLINE with recordings.'
+                  : 'Archive of previous cohorts and guest experts — defence veterans, CISOs and researchers who have mentored past programmes.'}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px]">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 font-semibold text-slate-300">
@@ -195,80 +207,149 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> ONLINE — Live
                 </span>
               </div>
-            </div>
 
-            {/* Grid: 1 col mobile, 2 tablet, 3 desktop — date/weekday from XLS */}
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {AGENDA_SESSIONS.map((session) => {
-                const dayType = getDayType(session.date);
-                const formatted = formatSessionDate(session.date);
-                const initials = session.name
-                  .split(' ')
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .map((w) => w[0]?.toUpperCase())
-                  .join('');
-                const bio = session.role?.trim() || 'No bio available';
-                const topicLabel = session.topic?.trim() && session.topic.trim() !== '.' ? session.topic.trim() : 'No topic specified';
-                return (
-                  <article
-                    key={session.id}
-                    className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] shadow-[0_8px_30px_rgba(0,0,0,.25)] transition hover:border-sky-500/30 hover:bg-[#0e1a33] border-l-4 border-l-indigo-600"
+              {/* Toggle Current vs Old */}
+              <div className="mt-7 flex justify-center">
+                <div className="inline-flex rounded-full border border-slate-800 bg-[#0b1220] p-1 shadow-inner">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('current')}
+                    aria-pressed={activeTab === 'current'}
+                    className={`rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm ${activeTab === 'current' ? 'bg-sky-500 text-white shadow-[0_4px_18px_rgba(14,165,233,.35)]' : 'text-slate-400 hover:text-white'}`}
                   >
-                    {/* Header */}
-                    <div className="flex items-start gap-3 p-4 sm:p-5">
-                      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-[#121f3a] sm:h-12 sm:w-12">
-                        {session.image ? (
-                          <img
-                            src={session.image}
-                            alt={session.name}
-                            className="h-full w-full object-cover object-[center_20%]"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/30 to-indigo-600/30 text-xs font-black tracking-wide text-sky-200">
-                            {initials}
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-[14px] font-extrabold leading-tight text-white sm:text-[15px]" title={session.name}>
-                          {session.name}
-                        </h3>
-                        <p className="mt-0.5 line-clamp-2 text-xs font-semibold leading-5 text-indigo-400 sm:text-[13px]" title={topicLabel}>
-                          {topicLabel}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Bio */}
-                    <div className="flex-1 px-4 pb-3 sm:px-5">
-                      <p className="line-clamp-3 text-xs leading-5 text-slate-400 sm:text-[13px] sm:leading-5">{bio}</p>
-                    </div>
-
-                    {/* Footer — date + weekday/weekend from XLS, no Session # */}
-                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs sm:px-5">
-                      <span className="inline-flex items-center gap-1.5 truncate font-semibold text-slate-300" title={formatted}>
-                        <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-400" /> {formatted}
-                      </span>
-                      <span
-                        className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                          dayType === 'WEEKEND' ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-700 bg-slate-800/70 text-slate-300'
-                        }`}
-                      >
-                        {dayType}
-                      </span>
-                      <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
-                        <span className="h-1 w-1 rounded-full bg-emerald-400" /> ONLINE
-                      </span>
-                    </div>
-                  </article>
-                );
-              })}
+                    Current · Winter 2026
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('old')}
+                    aria-pressed={activeTab === 'old'}
+                    className={`rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm ${activeTab === 'old' ? 'bg-indigo-600 text-white shadow-[0_4px_18px_rgba(99,102,241,.35)]' : 'text-slate-400 hover:text-white'}`}
+                  >
+                    Previous Speakers
+                  </button>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-slate-500">
+                {activeTab === 'current' ? `${AGENDA_SESSIONS.length} sessions from XLS` : `${SPEAKERS.length} speakers from previous cohorts`}
+              </p>
             </div>
+
+            {/* Toggle grids */}
+            {activeTab === 'current' ? (
+              <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {AGENDA_SESSIONS.map((session) => {
+                  const dayType = getDayType(session.date);
+                  const formatted = formatSessionDate(session.date);
+                  const initials = session.name
+                    .split(' ')
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((w) => w[0]?.toUpperCase())
+                    .join('');
+                  const bio = session.role?.trim() || 'No bio available';
+                  const topicLabel = session.topic?.trim() && session.topic.trim() !== '.' ? session.topic.trim() : 'No topic specified';
+                  return (
+                    <article
+                      key={session.id}
+                      className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] shadow-[0_8px_30px_rgba(0,0,0,.25)] transition hover:border-sky-500/30 hover:bg-[#0e1a33] border-l-4 border-l-indigo-600"
+                    >
+                      <div className="flex items-start gap-3 p-4 sm:p-5">
+                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-[#121f3a] sm:h-12 sm:w-12">
+                          {session.image ? (
+                            <img src={session.image} alt={session.name} className="h-full w-full object-cover object-[center_20%]" loading="lazy" />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/30 to-indigo-600/30 text-xs font-black tracking-wide text-sky-200">
+                              {initials}
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="truncate text-[14px] font-extrabold leading-tight text-white sm:text-[15px]" title={session.name}>
+                            {session.name}
+                          </h3>
+                          <p className="mt-0.5 line-clamp-2 text-xs font-semibold leading-5 text-indigo-400 sm:text-[13px]" title={topicLabel}>
+                            {topicLabel}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex-1 px-4 pb-3 sm:px-5">
+                        <p className="line-clamp-3 text-xs leading-5 text-slate-400 sm:text-[13px] sm:leading-5">{bio}</p>
+                      </div>
+                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs sm:px-5">
+                        <span className="inline-flex items-center gap-1.5 truncate font-semibold text-slate-300" title={formatted}>
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-400" /> {formatted}
+                        </span>
+                        <span
+                          className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${dayType === 'WEEKEND' ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-700 bg-slate-800/70 text-slate-300'}`}
+                        >
+                          {dayType}
+                        </span>
+                        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
+                          <span className="h-1 w-1 rounded-full bg-emerald-400" /> ONLINE
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {SPEAKERS.map((speaker) => {
+                  const initials = speaker.name
+                    .split(' ')
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((w) => w[0]?.toUpperCase())
+                    .join('');
+                  return (
+                    <article
+                      key={speaker.name}
+                      className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] shadow-[0_8px_30px_rgba(0,0,0,.25)] transition hover:border-indigo-500/30 hover:bg-[#0e1a33] border-l-4 border-l-slate-700"
+                    >
+                      <div className="flex items-start gap-3 p-4 sm:p-5">
+                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-[#121f3a] sm:h-12 sm:w-12">
+                          <img
+                            src={speaker.image}
+                            alt={speaker.name}
+                            className="h-full w-full object-cover object-[center_30%]"
+                            loading="lazy"
+                            onError={(e) => {
+                              const t = e.currentTarget;
+                              t.style.display = 'none';
+                              const p = t.parentElement;
+                              if (p) p.innerHTML = `<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-700/50 to-slate-800 text-xs font-black text-slate-300">${initials}</div>`;
+                            }}
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="truncate text-[14px] font-extrabold leading-tight text-white sm:text-[15px]" title={speaker.name}>
+                            {speaker.name}
+                          </h3>
+                          <p className="mt-0.5 line-clamp-2 text-xs font-semibold leading-5 text-slate-400 sm:text-[13px]" title={speaker.bio}>
+                            {speaker.bio}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex-1 px-4 pb-3 sm:px-5">
+                        <p className="line-clamp-3 text-xs leading-5 text-slate-500 sm:text-[13px] sm:leading-5">{speaker.bio}</p>
+                      </div>
+                      <div className="mt-3 flex items-center gap-2 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs sm:px-5">
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                        <span className="truncate font-semibold text-slate-400">Previous Cohort · Expert Speaker</span>
+                        <span className="ml-auto inline-flex shrink-0 items-center rounded-full border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-300">
+                          Archive
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
 
             <p className="mt-6 text-center text-xs leading-6 text-slate-500">
-              Dates as per official Winter 2026 roster (Dec 10, 2026 — Jan 12, 2027). Lab days without a listed speaker are hands-on practice &amp; capstone clinics.
+              {activeTab === 'current'
+                ? 'Dates as per official Winter 2026 roster (Dec 10, 2026 — Jan 12, 2027). Lab days without a listed speaker are hands-on practice & capstone clinics.'
+                : 'Previous speakers archive — experts from past cohorts (46 speakers).'}
             </p>
           </div>
         </section>
