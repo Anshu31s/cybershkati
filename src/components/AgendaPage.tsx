@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import { PROGRAM_DATA } from '../data/programData';
-import { AGENDA_SESSIONS } from '../data/agendaSessions';
+import { AGENDA_SESSIONS, formatSessionDate, getDayType } from '../data/agendaSessions';
 
 const agendaWeeks = [
   {
@@ -197,9 +197,11 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
               </div>
             </div>
 
-            {/* Grid: 1 col mobile, 2 tablet, 3 desktop */}
+            {/* Grid: 1 col mobile, 2 tablet, 3 desktop — date/weekday from XLS */}
             <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
               {AGENDA_SESSIONS.map((session) => {
+                const dayType = getDayType(session.date);
+                const formatted = formatSessionDate(session.date);
                 const initials = session.name
                   .split(' ')
                   .filter(Boolean)
@@ -244,11 +246,17 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                       <p className="line-clamp-3 text-xs leading-5 text-slate-400 sm:text-[13px] sm:leading-5">{bio}</p>
                     </div>
 
-                    {/* Footer — topic only, no date/weekday/session */}
-                    <div className="mt-3 flex items-center gap-2 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs sm:px-5">
-                      <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-400" />
-                      <span className="truncate font-semibold text-slate-300" title={topicLabel}>
-                        {topicLabel}
+                    {/* Footer — date + weekday/weekend from XLS, no Session # */}
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs sm:px-5">
+                      <span className="inline-flex items-center gap-1.5 truncate font-semibold text-slate-300" title={formatted}>
+                        <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-400" /> {formatted}
+                      </span>
+                      <span
+                        className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                          dayType === 'WEEKEND' ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                        }`}
+                      >
+                        {dayType}
                       </span>
                       <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
                         <span className="h-1 w-1 rounded-full bg-emerald-400" /> ONLINE
