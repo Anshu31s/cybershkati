@@ -137,7 +137,7 @@ export default function SpeakersPage({ onOpenRegister }: SpeakersPageProps) {
                     decoding="async"
                     loading={index < 6 ? 'eager' : 'lazy'}
                     fetchPriority={index < 4 ? 'high' : 'auto'}
-                    className="h-full w-full object-cover object-[center_62%] transition duration-500 group-hover:scale-[1.04]"
+                    className={`h-full w-full object-cover ${speaker.name.includes('Tanu Shree') ? 'object-top' : speaker.name.includes('Deepak Saini') ? 'object-top' : speaker.name.includes('Dr Lalit Gupta') ? 'object-[center_30%]' : 'object-[center_40%]'} transition duration-500 group-hover:scale-[1.04]`}
                     onError={(e) => {
                       const t = e.currentTarget as HTMLImageElement;
                       t.style.display = 'none';

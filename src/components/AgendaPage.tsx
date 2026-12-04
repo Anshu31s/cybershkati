@@ -256,7 +256,7 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                             <img
                             src={session.image}
                             alt={session.name}
-                            className="h-full w-full object-cover object-[center_20%]"
+                            className={`h-full w-full object-cover ${session.name.includes('Tanu Shree') ? 'object-top' : session.name.includes('Deepak Saini') ? 'object-top' : session.name.includes('Dr Lalit') ? 'object-[center_20%]' : 'object-[center_25%]'}`}
                             loading="lazy"
                             onError={(e) => {
                               const t = e.currentTarget as HTMLImageElement;
