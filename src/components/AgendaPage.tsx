@@ -256,7 +256,21 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                       <div className="flex items-start gap-3 p-4 sm:p-5">
                         <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-[#121f3a] sm:h-12 sm:w-12">
                           {session.image ? (
-                            <img src={session.image} alt={session.name} className="h-full w-full object-cover object-[center_20%]" loading="lazy" />
+                            <img
+                            src={session.image}
+                            alt={session.name}
+                            className="h-full w-full object-cover object-[center_20%]"
+                            loading="lazy"
+                            onError={(e) => {
+                              const t = e.currentTarget as HTMLImageElement;
+                              t.style.display = 'none';
+                              const p = t.parentElement;
+                              if (p && !p.dataset.fallback) {
+                                p.dataset.fallback = '1';
+                                p.innerHTML = `<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/30 to-indigo-600/30 text-xs font-black tracking-wide text-sky-200">${initials}</div>`;
+                              }
+                            }}
+                          />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/30 to-indigo-600/30 text-xs font-black tracking-wide text-sky-200">
                               {initials}

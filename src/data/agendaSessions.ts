@@ -7,7 +7,7 @@ export interface AgendaSession {
   image?: string | null;
 }
 
-// Cleaned from Winter Internship · 2026.xlsx (Sheet1)
+// Cleaned from Winter Internship · 2026 (1).xlsx (Sheet1) — 22 sessions
 // Topics normalized where sheet had "." or empty
 export const AGENDA_SESSIONS: AgendaSession[] = [
   {
@@ -124,6 +124,14 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
   },
   {
     id: 15,
+    name: 'Lt Cdr Tanu Shree',
+    role: 'Indian Navy | International Business Management | IIM Indore | Global leader with extensive experience in high stake projects and complex operations',
+    topic: '(UAVs) surveillance, airlift, and defense',
+    date: '2026-12-24',
+    image: '/agenda-speakers/lt-cdr-tanu-shree.png',
+  },
+  {
+    id: 16,
     name: 'Tasneem Kanchwala',
     role: 'Driving Innovation @ Airport360 & CyberSec India Expo',
     topic: "India's Cybersecurity Boom & The Future of Digital Talent",
@@ -131,7 +139,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     image: '/agenda-speakers/tasneem-kanchwala.png',
   },
   {
-    id: 16,
+    id: 17,
     name: 'Divya K',
     role: 'Independent Director (Q) · CISSP, PMP · National Cyber Security Scholar',
     topic: 'Cybersecurity Leadership in the Age of AI',
@@ -139,7 +147,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     image: '/agenda-speakers/divya-k.png',
   },
   {
-    id: 17,
+    id: 18,
     name: 'Ritvik Srivastava',
     role: 'Indian Police Service, Dhanbad, Jharkhand',
     topic: 'APK & Malware-Based Frauds — Investigation Playbook',
@@ -147,7 +155,23 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     image: '/agenda-speakers/ritvik-srivastava.jpeg',
   },
   {
-    id: 18,
+    id: 19,
+    name: 'Nanak Singh Khurana',
+    role: 'Speaker | Cyber Security | VAPT | Bug Bounty | CVE-2026-3449 | Intigriti Top 30(#27) June 2026 | BITSian',
+    topic: 'Shift Left: A Modern Approach to Software Development',
+    date: '2027-01-01',
+    image: '/agenda-speakers/nanak-singh-khurana.jpeg',
+  },
+  {
+    id: 20,
+    name: 'Ichha Yadav',
+    role: 'Senior Scientist | Incharge District Mobile Forensic Science Unit | CID | Forensic Science Laboratory | Central Forensic Science Laboratory',
+    topic: 'Crime scene management/investigation would be ideal',
+    date: '2027-01-03',
+    image: '/agenda-speakers/ichha-yadav.jpeg',
+  },
+  {
+    id: 21,
     name: 'Inda Kreso',
     role: 'PhD Criminal Justice & Security Studies · ICS/OT & UAV Cybersecurity · Founder of CETS',
     topic: 'Dual-Use Emerging Tech: Civilian & Military Cybersecurity Implications',
@@ -155,7 +179,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     image: '/agenda-speakers/inda-kreso.png',
   },
   {
-    id: 19,
+    id: 22,
     name: 'Deepak Saini',
     role: 'AI-Powered Bug Bounty Hunter · Ethical Hacker & Security Researcher',
     topic: 'Penetration Testing & AI Bug Hunting',
