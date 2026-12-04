@@ -229,9 +229,6 @@ export default function AgendaPage({ onOpenRegister, onNavigate }) {
                   </button>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                {activeTab === 'current' ? `${AGENDA_SESSIONS.length} sessions from XLS` : `${SPEAKERS.length} speakers from previous cohorts`}
-              </p>
             </div>
 
             {/* Toggle grids */}

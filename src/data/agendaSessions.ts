@@ -128,7 +128,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     role: 'Indian Navy | International Business Management | IIM Indore | Global leader with extensive experience in high stake projects and complex operations',
     topic: '(UAVs) surveillance, airlift, and defense',
     date: '2026-12-24',
-    image: '/agenda-speakers/lt-cdr-tanu-shree.png',
+    image: null,
   },
   {
     id: 16,
@@ -160,7 +160,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     role: 'Speaker | Cyber Security | VAPT | Bug Bounty | CVE-2026-3449 | Intigriti Top 30(#27) June 2026 | BITSian',
     topic: 'Shift Left: A Modern Approach to Software Development',
     date: '2027-01-01',
-    image: '/agenda-speakers/nanak-singh-khurana.jpeg',
+    image: null,
   },
   {
     id: 20,
@@ -168,7 +168,7 @@ export const AGENDA_SESSIONS: AgendaSession[] = [
     role: 'Senior Scientist | Incharge District Mobile Forensic Science Unit | CID | Forensic Science Laboratory | Central Forensic Science Laboratory',
     topic: 'Crime scene management/investigation would be ideal',
     date: '2027-01-03',
-    image: '/agenda-speakers/ichha-yadav.jpeg',
+    image: null,
   },
   {
     id: 21,
