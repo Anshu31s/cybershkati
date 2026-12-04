@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { ArrowRight, ShieldCheck, UsersRound, Search } from 'lucide-react';
+import { ArrowRight, ShieldCheck, UsersRound, Search, Calendar } from 'lucide-react';
 import { SPEAKERS } from '../data/speakers';
+import { AGENDA_SESSIONS } from '../data/agendaSessions';
 import ScrollReveal from './ScrollReveal';
 
 type SpeakersPageProps = {
@@ -9,16 +10,31 @@ type SpeakersPageProps = {
 
 export default function SpeakersPage({ onOpenRegister }: SpeakersPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<'current' | 'old'>('current');
+
+  const currentList = useMemo(
+    () =>
+      AGENDA_SESSIONS.map((s) => ({
+        name: s.name,
+        bio: s.role,
+        image: s.image,
+        topic: s.topic,
+      })),
+    [],
+  );
+
+  const sourceList = activeTab === 'current' ? currentList : SPEAKERS;
 
   const filteredSpeakers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return SPEAKERS;
-    return SPEAKERS.filter(
-      (s) =>
+    if (!q) return sourceList;
+    return sourceList.filter(
+      (s: any) =>
         s.name.toLowerCase().includes(q) ||
-        s.bio.toLowerCase().includes(q)
+        s.bio.toLowerCase().includes(q) ||
+        (s.topic && s.topic.toLowerCase().includes(q)),
     );
-  }, [searchQuery]);
+  }, [searchQuery, sourceList]);
 
   return (
     <main className="relative isolate flex-1 overflow-hidden bg-[#03060d] pb-20 pt-28 text-white sm:pt-32">
@@ -32,11 +48,53 @@ export default function SpeakersPage({ onOpenRegister }: SpeakersPageProps) {
               <UsersRound className="h-4 w-4" /> Global knowledge share
             </div>
             <h1 className="mt-6 text-4xl font-black uppercase leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl">
-              Distinguished <span className="text-sky-400">Speakers</span>
+              {activeTab === 'current' ? (
+                <>
+                  Winter <span className="text-sky-400">2026</span> Speakers
+                </>
+              ) : (
+                <>
+                  Distinguished <span className="text-sky-400">Speakers</span>
+                </>
+              )}
             </h1>
             <p className="mx-auto mt-5 max-w-3xl text-sm font-medium leading-7 text-slate-300 sm:text-base sm:leading-8">
-              Meet the {SPEAKERS.length} visionaries, defence leaders, cyber crime investigators, and industry practitioners empowering our internship cohorts.
+              {activeTab === 'current'
+                ? `Meet the ${AGENDA_SESSIONS.length} Winter 2026 experts — from Kargil veterans to DSPs, OSINT & DPDP specialists, live and online.`
+                : `Meet the ${SPEAKERS.length} visionaries, defence leaders, cyber crime investigators, and industry practitioners empowering our internship cohorts.`}
             </p>
+
+            {/* Same pills as agenda — Weekend & Weekday + ONLINE */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" /> Weekend &amp; Weekday batches
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> ONLINE — Live
+              </span>
+            </div>
+
+            {/* Toggle Current vs Previous — same as agenda */}
+            <div className="mt-6 flex justify-center">
+              <div className="inline-flex rounded-full border border-slate-800 bg-[#0b1220] p-1 shadow-inner">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('current')}
+                  aria-pressed={activeTab === 'current'}
+                  className={`rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm ${activeTab === 'current' ? 'bg-sky-500 text-white shadow-[0_4px_18px_rgba(14,165,233,.35)]' : 'text-slate-400 hover:text-white'}`}
+                >
+                  Current · Winter 2026
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('old')}
+                  aria-pressed={activeTab === 'old'}
+                  className={`rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm ${activeTab === 'old' ? 'bg-indigo-600 text-white shadow-[0_4px_18px_rgba(99,102,241,.35)]' : 'text-slate-400 hover:text-white'}`}
+                >
+                  Previous Speakers
+                </button>
+              </div>
+            </div>
 
             {/* Quick search input */}
             <div className="relative mx-auto mt-6 max-w-md">
@@ -69,17 +127,43 @@ export default function SpeakersPage({ onOpenRegister }: SpeakersPageProps) {
               key={speaker.name}
               className="group flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-slate-800/90 bg-[#101116] p-3.5 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:shadow-[0_18px_50px_rgba(2,132,199,.12)] sm:p-4"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.2rem] bg-[#0b1019]">
-                <img
-                  src={speaker.image}
-                  alt={speaker.name}
-                  width={550}
-                  height={412}
-                  decoding="async"
-                  loading={index < 6 ? 'eager' : 'lazy'}
-                  fetchPriority={index < 4 ? 'high' : 'auto'}
-                  className="h-full w-full object-cover object-[center_62%] transition duration-500 group-hover:scale-[1.04]"
-                />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.2rem] bg-[#0b1019] flex items-center justify-center">
+                {speaker.image ? (
+                  <img
+                    src={speaker.image}
+                    alt={speaker.name}
+                    width={550}
+                    height={412}
+                    decoding="async"
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                    fetchPriority={index < 4 ? 'high' : 'auto'}
+                    className="h-full w-full object-cover object-[center_62%] transition duration-500 group-hover:scale-[1.04]"
+                    onError={(e) => {
+                      const t = e.currentTarget as HTMLImageElement;
+                      t.style.display = 'none';
+                      const p = t.parentElement;
+                      if (p && !p.dataset.fallback) {
+                        p.dataset.fallback = '1';
+                        const initials = speaker.name
+                          .split(' ')
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((w) => w[0]?.toUpperCase())
+                          .join('');
+                        p.innerHTML = `<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/20 to-indigo-600/20 text-2xl font-black text-sky-200">${initials}</div>`;
+                      }
+                    }}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-600/20 to-indigo-600/20 text-2xl font-black text-sky-200">
+                    {speaker.name
+                      .split(' ')
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((w) => w[0]?.toUpperCase())
+                      .join('')}
+                  </div>
+                )}
               </div>
               <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
                 <h2 className="text-lg font-extrabold leading-snug text-white">{speaker.name}</h2>
@@ -102,7 +186,7 @@ export default function SpeakersPage({ onOpenRegister }: SpeakersPageProps) {
               onClick={() => setSearchQuery('')}
               className="mt-3 text-xs font-semibold text-sky-400 hover:underline"
             >
-              Show all {SPEAKERS.length} speakers
+              Show all {sourceList.length} speakers
             </button>
           </div>
         )}
